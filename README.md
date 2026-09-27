@@ -34,7 +34,7 @@ Prices come back in any currency, and content in any of Booking's 45 languages �
 
 The same scraper is also available on **Apify** and **RapidAPI**:
 
-[![Run on Apify](https://img.shields.io/badge/Run%20on-Apify-blue)](https://apify.com/omkar-cloud/booking-scraper) [![Run on RapidAPI](https://img.shields.io/badge/Run%20on-RapidAPI-blue?logo=rapidapi)](https://rapidapi.com/Chetan11dev/api/booking-scraper/playground)
+[![Run on Apify](https://img.shields.io/badge/Run%20on-Apify-blue)](https://apify.com/omkar-cloud/booking-scraper) [![Run on RapidAPI](https://img.shields.io/badge/Run%20on-RapidAPI-blue?logo=rapidapi)](https://rapidapi.com/OmkarCloud/api/booking125/playground)
 
 [![Booking.com Scraper API playground — run a live request in your browser, free, no signup](https://raw.githubusercontent.com/omkarcloud/booking-scraper/master/booking-scraper-playground.png)](https://www.omkar.cloud/tools/booking-scraper/playground?utm_source=github&utm_medium=cpc&utm_content=hero-image)
 
@@ -63,7 +63,10 @@ GET https://booking-scraper.omkar.cloud/booking/hotels/search?query=New York&che
     "rooms": 1
   },
   "currency": "USD",
-  "pagination": { "page": 1, "items_per_page": 25, "total_results": 419, "total_pages": 17 },
+  "count": 419,
+  "per_page": 25,
+  "current_page": 1,
+  "total_pages": 17,
   "results": [
     {
       "id": 5218600,
@@ -198,12 +201,13 @@ Each suggestion carries the `dest_id` + `dest_type` the search endpoint accepts 
 GET https://booking-scraper.omkar.cloud/booking/hotels/search?query=New York&checkin=2026-09-24&checkout=2026-09-26
 ```
 
-Pass a `query` (resolved to the first matching destination) or an explicit `dest_id` + `dest_type` from Autocomplete. Returns 25 hotels per page, up to 40 pages.
+Pass a `query` (resolved to the first matching destination) or an explicit `dest_id` + `dest_type` from Autocomplete — or paste a whole booking.com search results URL as `url`; its embedded destination, dates, party, sort, and filters are applied automatically (explicit params win). Returns 25 hotels per page, up to 40 pages.
 
 | Parameter | Description |
 |-----------|-------------|
 | `query` | Location to search — e.g. `New York`. Or pass `dest_id` + `dest_type` instead. |
 | `dest_id`, `dest_type` | An exact destination from Autocomplete (`city`, `district`, `region`, `country`, `landmark`, `airport`, `hotel`). |
+| `url` | A pasted booking.com search results URL — its embedded destination, dates, party, sort, and filters are applied automatically. |
 | `checkin`, `checkout` | Stay dates, `YYYY-MM-DD`. Default: tomorrow + 1 night. Prices are live for these dates. |
 | `adults`, `children_ages`, `rooms` | Party size — e.g. `adults=2&children_ages=5,12&rooms=1`. |
 | `page` | Page number, 1–40 (25 hotels per page). |
@@ -240,13 +244,12 @@ Each result carries the hotel id, name, canonical link, coordinates and address,
   "locale": "en-us",
   "currency": "USD",
   "sort_by": "popularity",
-  "pagination": {
-    "page": 1,
-    "items_per_page": 25,
-    "total_results": 419,
-    "total_pages": 17
-  },
-  "count": 25,
+  "count": 419,
+  "per_page": 25,
+  "current_page": 1,
+  "total_pages": 17,
+  "next": "https://booking-scraper.omkar.cloud/booking/hotels/search?query=New+York&page=2",
+  "previous": null,
   "results": [
     {
       "id": 5218600,
@@ -304,7 +307,7 @@ Each result carries the hotel id, name, canonical link, coordinates and address,
 ▶ [Try it live in the Playground →](https://www.omkar.cloud/tools/booking-scraper/playground?utm_source=github&utm_medium=cpc&utm_content=endpoint-details)
 
 ```
-GET https://booking-scraper.omkar.cloud/booking/hotels/details?hotel=us/hyatt-place-new-york-city-times-square&checkin=2026-09-24&checkout=2026-09-26
+GET https://booking-scraper.omkar.cloud/booking/hotels/details?hotel=https://www.booking.com/hotel/us/hyatt-place-new-york-city-times-square.html&checkin=2026-09-24&checkout=2026-09-26
 ```
 
 `hotel` accepts any `booking.com/hotel/...` URL or a `<country>/<pagename>` slug — search results carry both as `link` / `page_name`. Passing `checkin`/`checkout` (+ party size) prices the room offers for that stay.
@@ -464,14 +467,14 @@ The full property profile: name, address with coordinates, star rating, review s
 ▶ [Try it live in the Playground →](https://www.omkar.cloud/tools/booking-scraper/playground?utm_source=github&utm_medium=cpc&utm_content=endpoint-reviews)
 
 ```
-GET https://booking-scraper.omkar.cloud/booking/hotels/reviews?hotel_id=5218600&sort_by=newest
+GET https://booking-scraper.omkar.cloud/booking/hotels/reviews?query=5218600&sort_by=newest
 ```
 
-`hotel_id` is the numeric id every search result and details response carries as `id`. Returns 25 reviews per page, up to 400 pages.
+`query` takes the numeric hotel id (every search result and details response carries it as `id`), a `booking.com/hotel/...` URL or `<country>/<pagename>` slug, or a hotel name — e.g. `query=Hyatt Place Times Square`. Returns 25 reviews per page, up to 400 pages.
 
 | Parameter | Description |
 |-----------|-------------|
-| `hotel_id` | Numeric Booking property id (from search/details). **Required.** |
+| `query` | The property — its numeric id (from search/details), its `booking.com/hotel/...` URL or `<country>/<pagename>` slug, or its name (e.g. `Hyatt Place Times Square`). **Required.** |
 | `page` | Page number, 1–400 (25 reviews per page). |
 | `sort_by` | `most_relevant` (default), `newest`, `oldest`, `highest_score`, `lowest_score` |
 | `customer_type` | `families`, `couples`, `group_of_friends`, `solo_travellers`, `business_travellers` |
@@ -502,13 +505,12 @@ Each review carries the score, title, positive/negative text, language, date, ph
     "keyword": null,
     "topic_id": null
   },
-  "pagination": {
-    "page": 1,
-    "items_per_page": 25,
-    "total_results": 17163,
-    "total_pages": 400
-  },
-  "count": 25,
+  "count": 17163,
+  "per_page": 25,
+  "current_page": 1,
+  "total_pages": 400,
+  "next": "https://booking-scraper.omkar.cloud/booking/hotels/reviews?query=5218600&page=2",
+  "previous": null,
   "filter_options": {
     "customer_types": [
       { "value": "families", "name": "Families", "count": 9207 },
@@ -594,10 +596,10 @@ Yes. Search and details are scraped from Booking.com on demand, so the room pric
 
 ### How do I scrape Booking.com reviews?
 
-Call the reviews endpoint with the hotel's numeric id (every search result and details response carries it as `id`):
+Call the reviews endpoint with the hotel's numeric id, its `booking.com/hotel/...` URL, or just its name:
 
 ```
-GET https://booking-scraper.omkar.cloud/booking/hotels/reviews?hotel_id=5218600&sort_by=newest
+GET https://booking-scraper.omkar.cloud/booking/hotels/reviews?query=5218600&sort_by=newest
 ```
 
 It returns 25 reviews per page — score, full positive/negative text, date, guest profile, and stay details — and supports filters for traveler type, score bucket, language, season, topic, and free-text keywords. Each response also includes `filter_options`: the property's own filter values with counts.
@@ -626,7 +628,7 @@ No. We handle the scraping infrastructure — you call a normal REST API and nev
 
 ### Can I pass a URL instead of a slug?
 
-Yes. Hotel Details accepts either a full `booking.com/hotel/...` URL or a `<country>/<pagename>` slug, and Search accepts a plain place name or an exact `dest_id` + `dest_type`. Use whichever you have.
+Yes. Hotel Details accepts either a full `booking.com/hotel/...` URL or a `<country>/<pagename>` slug, Search accepts a plain place name, an exact `dest_id` + `dest_type`, or a whole pasted search results URL (`url`), and Reviews takes a hotel URL, slug, numeric id, or hotel name via `query`. Use whichever you have.
 
 ## More Travel & Review-Data Scrapers: Airbnb, TripAdvisor & Google Maps
 
