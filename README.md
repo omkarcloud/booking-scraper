@@ -36,14 +36,12 @@ The same scraper is also available on **Apify** and **RapidAPI**:
 
 [![Run on Apify](https://img.shields.io/badge/Run%20on-Apify-blue)](https://apify.com/omkar-cloud/booking-scraper) [![Run on RapidAPI](https://img.shields.io/badge/Run%20on-RapidAPI-blue?logo=rapidapi)](https://rapidapi.com/OmkarCloud/api/booking125/playground)
 
-[![Booking.com Scraper API playground — run a live request in your browser, free, no signup](https://raw.githubusercontent.com/omkarcloud/booking-scraper/master/booking-scraper-playground.png)](https://www.omkar.cloud/tools/booking-scraper/playground?utm_source=github&utm_medium=cpc&utm_content=hero-image)
-
 ## Example: Live Hotel Prices in One Request
 
 One request to the hotel search API:
 
 ```
-GET https://booking-scraper.omkar.cloud/booking/hotels/search?query=New York&checkin=2026-09-24&checkout=2026-09-26&currency=USD
+GET https://booking-scraper.omkar.cloud/booking/hotels/search?query=New York&checkin=2027-09-23&checkout=2027-09-25&currency=USD
 ```
 
 ```json
@@ -53,45 +51,48 @@ GET https://booking-scraper.omkar.cloud/booking/hotels/search?query=New York&che
     "dest_id": "20088325",
     "dest_type": "city",
     "name": "New York",
-    "label": "New York, New York, United States"
+    "label": "New York, New York, United States of America"
   },
   "stay": {
-    "checkin": "2026-09-24",
-    "checkout": "2026-09-26",
+    "checkin": "2027-09-23",
+    "checkout": "2027-09-25",
     "adults": 2,
     "children_ages": [],
     "rooms": 1
   },
   "currency": "USD",
-  "count": 419,
+  "count": 448,
   "per_page": 25,
   "current_page": 1,
-  "total_pages": 17,
+  "total_pages": 18,
   "results": [
     {
-      "id": 5218600,
-      "name": "Hyatt Place New York City - Times Square",
-      "link": "https://www.booking.com/hotel/us/hyatt-place-new-york-city-times-square.html",
+      "id": 181008,
+      "name": "Riverside Tower Hotel",
+      "link": "https://www.booking.com/hotel/us/riverside-tower.html",
       "accommodation_type": "hotel",
-      "image": "https://cf.bstatic.com/xdata/images/hotel/square600/881864417.webp?k=a9a607948d637a7de8d76ea94b63e7dad085c5f41fc9d64c16459b1686ad4e21&o=",
+      "image": "https://cf.bstatic.com/xdata/images/hotel/square600/519991039.webp?k=b7e9e5742cc1bee02ccaa6f7d01486c491a0268792c945b04290783d1d7c7647&o=",
       "location": {
-        "address": "350 West 39th St",
+        "address": "80 Riverside Drive",
         "city": "New York (New York)",
         "country_code": "us",
-        "latitude": 40.755967,
-        "longitude": -73.993703,
-        "distance_from_center": "1.7 km from downtown",
-        "nearest_public_transport": "42nd Street-Port Authority Bus Terminal station is within 400 meters",
-        "is_centrally_located": true
+        "latitude": 40.7855796788971,
+        "longitude": -73.9817461743951,
+        "distance_from_center": "1.2 miles from downtown",
+        "nearest_public_transport": "79th Street station is within 250 yards",
+        "is_centrally_located": false
       },
-      "rating": { "score": 7.8, "count": 17162, "word": "Good", "stars": 4 },
+      "rating": { "score": 8.6, "count": 6324, "word": "Excellent", "stars": 2 },
       "price": {
         "currency": "USD",
-        "total": 872.1,
+        "total": 566.98,
+        "per_night": 283.49,
         "before_discount": null,
-        "charges_info": "+US$136 taxes"
+        "displayed_price": 488,
+        "excluded_charges": 78.98,
+        "charges_info": null
       },
-      "is_preferred": true,
+      "is_preferred": false,
       "is_sponsored": false,
       "is_sold_out": false,
       "outside_destination": false
@@ -120,8 +121,8 @@ response = requests.get(
     "https://booking-scraper.omkar.cloud/booking/hotels/search",
     params={
         "query": "New York",
-        "checkin": "2026-09-24",
-        "checkout": "2026-09-26",
+        "checkin": "2027-09-23",
+        "checkout": "2027-09-25",
         "currency": "USD",
     },
     headers={"API-Key": "YOUR_API_KEY"}
@@ -164,27 +165,27 @@ Each suggestion carries the `dest_id` + `dest_type` the search endpoint accepts 
       "dest_id": "20088325",
       "dest_type": "city",
       "name": "New York",
-      "label": "New York, New York, United States",
-      "region": "New York, United States",
+      "label": "New York, New York, United States of America",
+      "region": "New York, United States of America",
       "country_code": "us",
-      "latitude": 40.768074,
-      "longitude": -73.981895,
-      "nr_hotels": 3359,
-      "nr_homes": 527,
+      "latitude": 40.7680740356445,
+      "longitude": -73.9818954467773,
+      "nr_hotels": 3297,
+      "nr_homes": null,
       "image": "https://cf.bstatic.com/xdata/images/city/square150/977436.jpg?k=ee0baaf82d482fae02bcb8dda25be1abff1da43d187bbb26ae6b2f3c9b5f4e61&o="
     },
     {
-      "dest_id": "929",
+      "dest_id": "2306",
       "dest_type": "district",
-      "name": "Manhattan",
-      "label": "Manhattan, New York, New York, United States",
+      "name": "Central New York City",
+      "label": "Central New York City, New York, New York, United States",
       "region": "New York, New York, United States",
       "country_code": "us",
-      "latitude": 40.776115,
-      "longitude": -73.970894,
-      "nr_hotels": 1238,
-      "nr_homes": 0,
-      "image": "https://cf.bstatic.com/xdata/images/district/square150/57691.jpg?k=de3390bd7f9a501b600f4954a39cb97aefe8ea5acaf438d75d689219a94fe981&o="
+      "latitude": 40.7595901489258,
+      "longitude": -73.9849090576172,
+      "nr_hotels": 550,
+      "nr_homes": null,
+      "image": "https://cf.bstatic.com/xdata/images/district/square150/58190.jpg?k=066d639c26bd3662c5249f6ce7352a84f947059064a3453305139b81ee04899a&o="
     }
   ]
 }
@@ -199,7 +200,7 @@ Each suggestion carries the `dest_id` + `dest_type` the search endpoint accepts 
 ▶ [Try it live in the Playground →](https://www.omkar.cloud/tools/booking-scraper/playground?utm_source=github&utm_medium=cpc&utm_content=endpoint-search)
 
 ```
-GET https://booking-scraper.omkar.cloud/booking/hotels/search?query=New York&checkin=2026-09-24&checkout=2026-09-26
+GET https://booking-scraper.omkar.cloud/booking/hotels/search?query=New York&checkin=2027-09-23&checkout=2027-09-25
 ```
 
 Pass a `query` (resolved to the first matching destination) or an explicit `dest_id` + `dest_type` from Autocomplete — or paste a whole booking.com search results URL as `url`; its embedded destination, dates, party, sort, and filters are applied automatically (explicit params win). Returns 25 hotels per page, up to 40 pages.
@@ -222,7 +223,7 @@ Pass a `query` (resolved to the first matching destination) or an explicit `dest
 
 #### Response
 
-Each result carries the hotel id, name, canonical link, coordinates and address, distance from downtown, nearest public transport, star rating, review score with count and word, a photo, the live total price for your stay (with strikethrough price and taxes info), and preferred/sponsored/sold-out/sustainability flags.
+Each result carries the hotel id, name, canonical link, coordinates and address, distance from downtown, nearest public transport, star rating, review score with count and word, a photo, the live total price for your stay with every tax included (plus the strikethrough price and the taxes Booking shows on top), and preferred/sponsored/sold-out/sustainability flags.
 
 <details>
 <summary>Sample Response (click to expand)</summary>
@@ -234,11 +235,11 @@ Each result carries the hotel id, name, canonical link, coordinates and address,
     "dest_id": "20088325",
     "dest_type": "city",
     "name": "New York",
-    "label": "New York, New York, United States"
+    "label": "New York, New York, United States of America"
   },
   "stay": {
-    "checkin": "2026-09-24",
-    "checkout": "2026-09-26",
+    "checkin": "2027-09-23",
+    "checkout": "2027-09-25",
     "adults": 2,
     "children_ages": [],
     "rooms": 1
@@ -246,51 +247,53 @@ Each result carries the hotel id, name, canonical link, coordinates and address,
   "locale": "en-us",
   "currency": "USD",
   "sort_by": "popularity",
-  "count": 419,
+  "count": 448,
   "per_page": 25,
   "current_page": 1,
-  "total_pages": 17,
-  "next": "https://booking-scraper.omkar.cloud/booking/hotels/search?query=New+York&page=2",
+  "total_pages": 18,
+  "next": "https://booking-scraper.omkar.cloud/booking/hotels/search?query=New+York&checkin=2027-09-23&checkout=2027-09-25&adults=2&rooms=1&page=2",
   "previous": null,
   "results": [
     {
-      "id": 5218600,
-      "name": "Hyatt Place New York City - Times Square",
-      "link": "https://www.booking.com/hotel/us/hyatt-place-new-york-city-times-square.html",
-      "page_name": "hyatt-place-new-york-city-times-square",
+      "id": 181008,
+      "name": "Riverside Tower Hotel",
+      "link": "https://www.booking.com/hotel/us/riverside-tower.html",
+      "page_name": "riverside-tower",
       "accommodation_type": "hotel",
       "accommodation_type_id": 204,
-      "image": "https://cf.bstatic.com/xdata/images/hotel/square600/881864417.webp?k=a9a607948d637a7de8d76ea94b63e7dad085c5f41fc9d64c16459b1686ad4e21&o=",
+      "image": "https://cf.bstatic.com/xdata/images/hotel/square600/519991039.webp?k=b7e9e5742cc1bee02ccaa6f7d01486c491a0268792c945b04290783d1d7c7647&o=",
       "location": {
-        "address": "350 West 39th St",
+        "address": "80 Riverside Drive",
         "city": "New York (New York)",
         "country_code": "us",
-        "latitude": 40.755967,
-        "longitude": -73.993703,
-        "distance_from_center": "1.7 km from downtown",
-        "nearest_public_transport": "42nd Street-Port Authority Bus Terminal station is within 400 meters",
-        "is_centrally_located": true
+        "latitude": 40.7855796788971,
+        "longitude": -73.9817461743951,
+        "distance_from_center": "1.2 miles from downtown",
+        "nearest_public_transport": "79th Street station is within 250 yards",
+        "is_centrally_located": false
       },
       "rating": {
-        "score": 7.8,
-        "count": 17162,
-        "word": "Good",
-        "stars": 4,
-        "stars_symbol": "STARS"
+        "score": 8.6,
+        "count": 6324,
+        "word": "Excellent",
+        "stars": 2,
+        "stars_symbol": "NONE"
       },
       "unit": {
-        "name": null,
+        "name": "Park View Bunk Bed",
         "beds": 1,
         "bedrooms": 0
       },
       "price": {
         "currency": "USD",
-        "total": 872.1,
-        "per_night": null,
+        "total": 566.98,
+        "per_night": 283.49,
         "before_discount": null,
-        "charges_info": "+US$136 taxes"
+        "displayed_price": 488,
+        "excluded_charges": 78.98,
+        "charges_info": null
       },
-      "is_preferred": true,
+      "is_preferred": false,
       "is_sponsored": false,
       "is_new": false,
       "is_sold_out": false,
@@ -310,7 +313,7 @@ Each result carries the hotel id, name, canonical link, coordinates and address,
 ▶ [Try it live in the Playground →](https://www.omkar.cloud/tools/booking-scraper/playground?utm_source=github&utm_medium=cpc&utm_content=endpoint-details)
 
 ```
-GET https://booking-scraper.omkar.cloud/booking/hotels/details?hotel=https://www.booking.com/hotel/us/hyatt-place-new-york-city-times-square.html&checkin=2026-09-24&checkout=2026-09-26
+GET https://booking-scraper.omkar.cloud/booking/hotels/details?hotel=https://www.booking.com/hotel/us/hyatt-place-new-york-city-times-square.html&checkin=2027-09-23&checkout=2027-09-25
 ```
 
 `hotel` accepts any `booking.com/hotel/...` URL or a `<country>/<pagename>` slug — search results carry both as `link` / `page_name`. Passing `checkin`/`checkout` (+ party size) prices the room offers for that stay.
@@ -354,23 +357,23 @@ The full property profile: name, address with coordinates, star rating, review s
   },
   "rating": {
     "score": 7.8,
-    "count": 17163,
+    "count": 16220,
     "stars": 4,
     "subscores": [
-      { "name": "hotel_staff", "score": 8.5, "count": 16917 },
-      { "name": "hotel_services", "score": 7.8, "count": 16924 },
-      { "name": "hotel_clean", "score": 8.1, "count": 16935 }
+      { "name": "hotel_staff", "score": 8.5, "count": 15944 },
+      { "name": "hotel_services", "score": 7.8, "count": 15950 },
+      { "name": "hotel_clean", "score": 8.1, "count": 15962 }
     ]
   },
   "policies": {
-    "checkin": { "from": "3:00 PM", "until": null },
-    "checkout": { "from": null, "until": "11:00 AM" },
+    "checkin": { "from": "3:00 PM", "until": null },
+    "checkout": { "from": null, "until": "11:00 AM" },
     "pets": "YES",
     "allows_children": true,
     "min_child_age": 0,
     "has_cribs": false,
     "has_extra_beds": false,
-    "accepted_payments": ["American Express", "Diners Club", "Discover", "Maestro", "Mastercard", "Visa"]
+    "accepted_payments": ["American Express", "Carte Blanche", "Diners Club", "Discover", "JCB", "Maestro", "Mastercard", "UnionPay credit card", "Visa"]
   },
   "hotel_currency": "USD",
   "languages_spoken": ["en", "es"],
@@ -379,10 +382,10 @@ The full property profile: name, address with coordinates, star rating, review s
   "facilities": [
     { "id": 1, "slug": "coffeetea_maker", "name": "Tea/Coffee maker" },
     { "id": 2, "slug": "parking_fee_required", "name": "Parking" },
-    { "id": 7, "slug": "bar", "name": "Bar" }
+    { "id": 6, "slug": "safe_deposit_box", "name": "Safety deposit box" }
   ],
   "meals": [
-    { "type": "BREAKFAST", "price": 3, "currency": "USD", "style": ["Buffet"], "cuisine": [], "score": 6.9, "review_count": 460 }
+    { "type": "BREAKFAST", "price": 3, "currency": "USD", "style": ["Buffet"], "cuisine": [], "score": 6.9, "review_count": 451 }
   ],
   "photos": [
     {
@@ -401,14 +404,17 @@ The full property profile: name, address with coordinates, star rating, review s
       "max_occupancy": 2,
       "max_children": 1,
       "beds": [{ "type": "extra_large_double_bed", "count": 1 }],
-      "photos": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/882097973.jpg?k=0edbb2f201dbf6b32f15f15dbeabc658f61866f58b4be852e4eb728a7e048cce&o="],
+      "photos": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/917141741.jpg?k=1da10fd9e3b6ad1e8d04e28459888c6bea2f8c7a5bc8920f3c88ab2cc3761680&o="],
       "is_available": true,
       "offers": [
         {
           "id": "521860001_437195703_2_1_0",
-          "price": 872.1,
+          "price": 1404.65,
+          "displayed_price": 1218,
           "currency": "USD",
+          "excluded_charges": 186.66,
           "included_charges": 0,
+          "charges": [{ "name": "14.75 % TAX", "amount": 179.66 }, { "name": "City tax", "amount": 7 }],
           "max_persons": 2,
           "cancellation_type": "free_cancellation",
           "mealplan": "breakfast",
@@ -420,43 +426,43 @@ The full property profile: name, address with coordinates, star rating, review s
   ],
   "featured_reviews": [
     {
-      "id": 5331282577,
+      "id": 5365251357,
       "score": 10,
-      "title": "Good price for the rooms but parking expensive",
-      "positive": "Great location. Rooms were cleaned and comfortable beds. Breakfast was very good",
-      "negative": "Parking was expensive",
-      "date": "2026-08-21",
-      "guest": { "name": "Karen", "country_code": "us" }
+      "title": "A wonderful stay in New York City. I would definitely choose this hotel again on my next visit!",
+      "positive": "I really enjoyed my stay. The hotel has an excellent location near Times Square, the staff were friendly and helpful, the room was comfortable and clean, and the breakfast was very good.",
+      "negative": "There was nothing major that I disliked. Everything was good overall, although I would appreciate a little more flexibility with check-out times.",
+      "date": "2026-11-24",
+      "guest": { "name": "Hamza", "country_code": "dz" }
     }
   ],
   "questions_and_answers": [
     {
-      "question": "is there a deposit? need to know before I book",
-      "answer": "Greetings !\n\nThe age required to book a room is 21.",
-      "asked_date": "2020-12-28",
-      "answered_date": "2020-12-29"
+      "question": "Is there a microwave",
+      "answer": "The Hotel has Microwaves upon request and in the public area.",
+      "asked_date": "2019-08-19",
+      "answered_date": "2019-08-19"
     }
   ],
   "surroundings": {
     "landmarks": [
-      { "name": "Bryant Park", "type": "Urban Parks", "distance": "900 m", "latitude": 40.753647, "longitude": -73.98337, "walk_time": null, "drive_time": "1 min" }
+      { "name": "Bryant Park", "type": "Urban Parks", "distance": "2,950 ft", "latitude": 40.7536470000001, "longitude": -73.98337, "walk_time": null, "drive_time": "1 min" }
     ],
     "restaurants": [
-      { "name": "Scallywags Irish Pub and Restaurant", "type": "Restaurants", "distance": "20 m", "latitude": 40.75610106, "longitude": -73.99395644, "walk_time": "1 min", "drive_time": "1 min" }
+      { "name": "Scallywags Irish Pub and Restaurant", "type": "Restaurants", "distance": "50 ft", "latitude": 40.75610106, "longitude": -73.99395644, "walk_time": "1 min", "drive_time": "1 min" }
     ],
     "public_transport": [
-      { "name": "Penn Station", "type": "Rail Stations", "distance": "550 m", "latitude": 40.75098, "longitude": -73.9943, "walk_time": "8 min", "drive_time": "2 min" }
+      { "name": "Penn Station", "type": "Rail Stations", "distance": "1,800 ft", "latitude": 40.75098, "longitude": -73.9943, "walk_time": "8 min", "drive_time": "2 min" }
     ],
     "airports": [
-      { "name": "LaGuardia Airport", "type": "Airports", "distance": "9 km", "latitude": 40.7742, "longitude": -73.8719, "walk_time": null, "drive_time": "14 min" }
+      { "name": "LaGuardia Airport", "type": "Airports", "distance": "5 mi", "latitude": 40.7742, "longitude": -73.8719, "walk_time": null, "drive_time": "14 min" }
     ],
     "beaches": [],
     "natural_beauty": [
-      { "name": "The Lake", "type": "Lakes", "distance": "2.9 km", "latitude": 40.77608, "longitude": -73.9719, "walk_time": null, "drive_time": "4 min" }
+      { "name": "The Lake", "type": "Lakes", "distance": "1.8 mi", "latitude": 40.77608, "longitude": -73.9718999999999, "walk_time": null, "drive_time": "4 min" }
     ]
   },
   "page_name": "hyatt-place-new-york-city-times-square",
-  "stay": { "checkin": "2026-09-24", "checkout": "2026-09-26", "adults": 2, "children_ages": [], "rooms": 1 },
+  "stay": { "checkin": "2027-09-23", "checkout": "2027-09-25", "adults": 2, "children_ages": [], "rooms": 1 },
   "locale": "en-us",
   "currency": "USD"
 }
@@ -627,7 +633,7 @@ All 45 languages from Booking's own language dropdown (`en-us`, `en-gb`, `de`, `
 
 ### What data does the API return?
 
-**Search Hotels** returns 25 hotels per page: name, canonical link, coordinates and address, distance from downtown, nearest public transport, star rating, review score with count, photo, live total price for the stay with taxes info, and preferred/sponsored/sold-out/sustainability flags.
+**Search Hotels** returns 25 hotels per page: name, canonical link, coordinates and address, distance from downtown, nearest public transport, star rating, review score with count, photo, live total price for the stay with every tax included, and preferred/sponsored/sold-out/sustainability flags.
 
 **Hotel Details** returns the full property profile: address and coordinates, star rating, review score with 10 sub-scores, description and fine print, check-in/out times, policies with accepted payment methods, facilities, breakfast details, up to 60 photos, every room type with beds/size/occupancy and live per-offer prices (cancellation type, meal plan), featured reviews, guest Q&A, and nearby landmarks/restaurants/transport/airports with walk and drive times.
 
