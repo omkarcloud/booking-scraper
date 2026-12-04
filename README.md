@@ -22,11 +22,11 @@
 
 Booking.com Scraper turns any Booking.com hotel search or property page into clean JSON without the headache of blocks or managing proxies. Search any destination and get live per-stay prices, star ratings, review scores, coordinates, and photos — or feed it a hotel URL and get the full property profile: rooms with live offers, facilities, policies, guest Q&A, and nearby landmarks.
 
-Four endpoints cover the whole flow: **Autocomplete** resolves any place name into Booking's destination ids, **Search** returns 25 hotels per page with prices for your exact stay dates, **Hotel Details** extracts everything a property page holds, and **Hotel Reviews** serves guest reviews 25 per page with filters for traveler type, score, language, season, topic, and free-text keywords.
+Four endpoints cover the whole flow: **Autocomplete** resolves any place name into Booking's destination ids, **Search** returns 25 hotels per page with prices for your exact stay dates, **Hotel Details** extracts everything a property page holds, and **Hotel Reviews** serves guest reviews 25 per page with filters for traveler type, score, languages, season, topics, and free-text keywords, translated into your language on request.
 
 Prices come back in any currency, and content in any of Booking's 45 languages — the same dropdowns the website offers, exposed as plain `currency` and `locale` params.
 
-- **Rated Excellent — 4.6 based on 25 reviews** on [Trustpilot](https://www.trustpilot.com/review/omkar.cloud). Our open source work is sponsored by [1000+ devs on GitHub](https://github.com/sponsors/omkarcloud).
+- **Rated Excellent — 4.7 based on 37 reviews** on [Trustpilot](https://www.trustpilot.com/review/omkar.cloud). Our open source work is sponsored by [1000+ devs on GitHub](https://github.com/sponsors/omkarcloud).
 
 [![Try the Booking.com Scraper API in the live playground — free, no signup](https://img.shields.io/badge/%E2%96%B6%20Playground-Run%20a%20live%20request%2C%20free-brightgreen?style=for-the-badge)](https://www.omkar.cloud/tools/booking-scraper/playground?utm_source=github&utm_medium=cpc&utm_content=badge)
 
@@ -93,7 +93,8 @@ GET https://booking-scraper.omkar.cloud/booking/hotels/search?query=New York&che
       },
       "is_preferred": true,
       "is_sponsored": false,
-      "is_sold_out": false
+      "is_sold_out": false,
+      "outside_destination": false
     }
   ]
 }
@@ -217,6 +218,7 @@ Pass a `query` (resolved to the first matching destination) or an explicit `dest
 | `min_review_score` | `6` (Pleasant), `7` (Good), `8` (Very good), `9` (Superb) |
 | `locale` | Response language (45 Booking language codes). |
 | `currency` | Display currency (`USD`, `EUR`, `GBP`, ...). |
+| `country` | Show prices as a visitor from this country sees them: a 2-letter code like `US`, `RO` or `NL`. Booking changes discounts and the taxes it shows by country; the total price includes every tax either way. Default: a US visitor. |
 
 #### Response
 
@@ -292,7 +294,8 @@ Each result carries the hotel id, name, canonical link, coordinates and address,
       "is_sponsored": false,
       "is_new": false,
       "is_sold_out": false,
-      "is_sustainable": false
+      "is_sustainable": false,
+      "outside_destination": false
     }
   ]
 }
@@ -319,6 +322,7 @@ GET https://booking-scraper.omkar.cloud/booking/hotels/details?hotel=https://www
 | `adults`, `children_ages`, `rooms` | Party size used to price the rooms. |
 | `locale` | Language of the description, room names, facilities, and policies. |
 | `currency` | Currency of the room offer prices. |
+| `country` | Show prices as a visitor from this country sees them: a 2-letter code like `US`, `RO` or `NL`. Booking changes discounts and the taxes it shows by country; the total price includes every tax either way. Default: a US visitor. |
 
 #### Response
 
@@ -467,7 +471,7 @@ The full property profile: name, address with coordinates, star rating, review s
 ▶ [Try it live in the Playground →](https://www.omkar.cloud/tools/booking-scraper/playground?utm_source=github&utm_medium=cpc&utm_content=endpoint-reviews)
 
 ```
-GET https://booking-scraper.omkar.cloud/booking/hotels/reviews?query=5218600&sort_by=newest
+GET https://booking-scraper.omkar.cloud/booking/hotels/reviews?query=5218600&language=de,fr&translate=true
 ```
 
 `query` takes the numeric hotel id (every search result and details response carries it as `id`), a `booking.com/hotel/...` URL or `<country>/<pagename>` slug, or a hotel name — e.g. `query=Hyatt Place Times Square`. Returns 25 reviews per page, up to 400 pages.
@@ -479,15 +483,16 @@ GET https://booking-scraper.omkar.cloud/booking/hotels/reviews?query=5218600&sor
 | `sort_by` | `most_relevant` (default), `newest`, `oldest`, `highest_score`, `lowest_score` |
 | `customer_type` | `families`, `couples`, `group_of_friends`, `solo_travellers`, `business_travellers` |
 | `score` | `wonderful` (9+), `good` (7–9), `fair` (5–7), `poor` (3–5), `very_poor` (1–3) |
-| `language` | Only reviews written in this language — e.g. `language=en`. Available languages per property are in `filter_options.languages`. |
+| `language` | Only reviews written in these languages: one or several 2-letter codes separated by commas, e.g. `language=de,fr`. Each property's languages are in `filter_options.languages`. |
 | `time_of_year` | `mar_may`, `jun_aug`, `sep_nov`, `dec_feb` |
 | `keyword` | Free-text search within the review texts — e.g. `keyword=breakfast` |
-| `topic_id` | Only reviews about a topic (Room, Clean, Breakfast...). Topic ids per property are in `filter_options.topics`. |
-| `locale` | Response language. |
+| `topic_id` | Only reviews that mention these topics (Location, Room, Breakfast, Noise...): one or several topic ids separated by commas, e.g. `topic_id=245,252`. A topic id is the same at every property; each property's topics are in `filter_options.topics`. |
+| `locale` | Response language, and the language reviews are translated into. |
+| `translate` | `true` adds Booking's own translation of each review into the `locale` language as `translation` (title, positive, negative), for every review written in another language (`is_translatable`). |
 
 #### Response
 
-Each review carries the score, title, positive/negative text, language, date, photos, guest profile (name, country, traveler type, review count, member-since date), stay details (dates, nights, room), and the owner's reply when the property responded. The `filter_options` block lists the property's own filter values with counts, so you can discover valid filters for any hotel.
+Each review carries the score, title, positive/negative text, language, date, photos, guest profile (name, country, traveler type, review count, member-since date), stay details (dates, nights, room), the owner's reply when the property responded, and with `translate=true` its English (or `locale`) translation. `language` is Booking's code for the review's language: `en`, `fr`, `de`…, and `en-us`, `es-ar`, `es-mx`, `pt-br`, `zh-tw` for the regional ones. The `filter_options` block lists the property's own filter values with counts, so you can discover valid filters for any hotel.
 
 <details>
 <summary>Sample Response (click to expand)</summary>
@@ -496,33 +501,34 @@ Each review carries the score, title, positive/negative text, language, date, ph
 {
   "hotel_id": 5218600,
   "locale": "en-us",
-  "sort_by": "newest",
+  "sort_by": "most_relevant",
   "filters": {
     "customer_type": null,
     "score": null,
-    "language": null,
+    "language": ["de", "fr"],
     "time_of_year": null,
     "keyword": null,
-    "topic_id": null
+    "topic_id": [245, 252],
+    "translate": true
   },
-  "count": 17163,
+  "count": 711,
   "per_page": 25,
   "current_page": 1,
-  "total_pages": 400,
-  "next": "https://booking-scraper.omkar.cloud/booking/hotels/reviews?query=5218600&page=2",
+  "total_pages": 29,
+  "next": "https://booking-scraper.omkar.cloud/booking/hotels/reviews?query=5218600&language=de%2Cfr&topic_id=245%2C252&locale=en-us&translate=true&page=2",
   "previous": null,
   "filter_options": {
     "customer_types": [
-      { "value": "families", "name": "Families", "count": 9207 },
-      { "value": "couples", "name": "Couples", "count": 3739 }
+      { "value": "families", "name": "Families", "count": 8436 },
+      { "value": "couples", "name": "Couples", "count": 3579 }
     ],
     "scores": [
-      { "value": "wonderful", "name": "Wonderful: 9+", "count": 6946 },
-      { "value": "good", "name": "Good: 7-9", "count": 6867 }
+      { "value": "wonderful", "name": "Wonderful: 9+", "count": 6716 },
+      { "value": "good", "name": "Good: 7–9", "count": 6366 }
     ],
     "languages": [
-      { "value": "en", "name": "English", "count": 7865 },
-      { "value": "fr", "name": "French", "count": 1567 }
+      { "value": "en", "name": "English", "count": 7596 },
+      { "value": "es", "name": "Spanish", "count": 2484 }
     ],
     "times_of_year": [
       { "value": "mar_may", "name": "Mar–May", "count": 0 },
@@ -535,35 +541,42 @@ Each review carries the score, title, positive/negative text, language, date, ph
   },
   "results": [
     {
-      "id": "f3471c6807b78fa3",
-      "score": 10,
-      "title": "Great location and good value",
-      "positive": "Location is great, near subway and bus, walkable distance to time square and board way. Breakfast is good, staff are friendly and helpful.",
-      "negative": "Room size is limited",
-      "language": "en",
-      "date": "2026-08-25",
+      "id": "3800aac914bec328",
+      "score": 8,
+      "title": null,
+      "positive": "L’emplacement est super ainsi que le petit déjeuner",
+      "negative": "Le lit d’appoint dans la chambre est très inconfortable",
+      "language": "fr",
+      "is_translatable": true,
+      "date": "2026-11-24",
       "helpful_votes": 0,
       "is_approved": true,
       "photos": [],
       "guest": {
-        "name": "Xiaowei",
-        "country_code": "au",
-        "country": "Australia",
+        "name": "Patricia",
+        "country_code": "fr",
+        "country": "France",
         "type": "group_of_friends",
-        "review_count": 23,
-        "member_since": "2014-10-27",
-        "avatar": "https://xx.bstatic.com/static/img/review/avatars/ava-x.png",
+        "review_count": 7,
+        "member_since": "2020-10-14",
+        "avatar": "https://xx.bstatic.com/static/img/review/avatars/ava-p.png",
         "is_anonymous": false
       },
       "stay": {
-        "checkin": "2026-08-14",
-        "checkout": "2026-08-17",
+        "checkin": "2026-11-21",
+        "checkout": "2026-11-24",
         "nights": 3,
         "room_id": 521860003,
         "room_name": "King Room with Sofa Bed - High Floor",
         "status": "stayed"
       },
-      "owner_reply": null
+      "owner_reply": "Dear Patricia,\n\nThank you for sharing your feedback! We’re glad to hear that you enjoyed our convenient location and breakfast. …",
+      "translation": {
+        "title": null,
+        "positive": "The location is great, as is the breakfast.",
+        "negative": "The extra bed in the room is very uncomfortable",
+        "provider": "google"
+      }
     }
   ]
 }
@@ -602,7 +615,7 @@ Call the reviews endpoint with the hotel's numeric id, its `booking.com/hotel/..
 GET https://booking-scraper.omkar.cloud/booking/hotels/reviews?query=5218600&sort_by=newest
 ```
 
-It returns 25 reviews per page — score, full positive/negative text, date, guest profile, and stay details — and supports filters for traveler type, score bucket, language, season, topic, and free-text keywords. Each response also includes `filter_options`: the property's own filter values with counts.
+It returns 25 reviews per page — score, full positive/negative text, date, guest profile, and stay details — supports filters for traveler type, score bucket, several languages, season, several topics, and free-text keywords, and with `translate=true` adds Booking's own translation of every review written in another language. Each response also includes `filter_options`: the property's own filter values with counts.
 
 ### How do I go from a search result to full hotel data?
 
@@ -618,7 +631,7 @@ All 45 languages from Booking's own language dropdown (`en-us`, `en-gb`, `de`, `
 
 **Hotel Details** returns the full property profile: address and coordinates, star rating, review score with 10 sub-scores, description and fine print, check-in/out times, policies with accepted payment methods, facilities, breakfast details, up to 60 photos, every room type with beds/size/occupancy and live per-offer prices (cancellation type, meal plan), featured reviews, guest Q&A, and nearby landmarks/restaurants/transport/airports with walk and drive times.
 
-**Hotel Reviews** returns 25 reviews per page with score, title, positive/negative text, date, photos, guest profile, stay details, and owner replies — plus the property's own filter catalog (`filter_options`).
+**Hotel Reviews** returns 25 reviews per page with score, title, positive/negative text, date, photos, guest profile, stay details, owner replies, and on request Booking's own translation of each review — plus the property's own filter catalog (`filter_options`).
 
 **Autocomplete** returns location suggestions with `dest_id`/`dest_type`, coordinates, and hotel counts.
 
@@ -645,7 +658,7 @@ Yes. Hotel Details accepts either a full `booking.com/hotel/...` URL or a `<coun
 Built by developers, for developers — when you reach out, you talk to the engineers who built the API, not a support script. Message us anytime and we'll solve your query within 1 working day.
 
 
-[![Contact Us on WhatsApp about Booking.com Scraper](https://raw.githubusercontent.com/omkarcloud/assets/master/images/whatsapp-us.png)](https://api.whatsapp.com/send?phone=918178804274&text=I%20have%20a%20question%20about%20the%20Booking.com%20Scraper%20API.)
+[![Contact Us on WhatsApp about Booking.com Scraper](https://raw.githubusercontent.com/omkarcloud/assets/master/images/whatsapp-us.png)](https://www.omkar.cloud/l/booking-scraper-github-whatsapp)
 
 Email: [happy.to.help@omkar.cloud](mailto:happy.to.help@omkar.cloud?subject=Booking.com%20Scraper%20API%20Question)
 
